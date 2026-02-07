@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact Us - Australia SFX Global Express<title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5S6pR/9bLQ=" crossorigin=""/>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-rocket me-2"></i>Australia SFX Global Express
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="track.html">Track Package</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="logout-link" href="#" style="display: none;" onclick="logout()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="contact-hero text-white text-center">
+        <div class="container py-5">
+            <h1 class="display-5 fw-bold mb-3">Get in Touch</h1>
+            <p class="lead mb-0">We’re here to help with your delivery needs. Reach out anytime.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5 justify-content-center">
+                <!-- Form Column -->
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <div class="card-body p-4 p-md-5">
+                            <form id="contact-form">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label fw-medium">Full Name</label>
+                                        <input type="text" class="form-control form-control-lg" id="name" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label fw-medium">Email Address</label>
+                                        <input type="email" class="form-control form-control-lg" id="email" placeholder="example@email.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <label for="subject" class="form-label fw-medium">Subject</label>
+                                    <input type="text" class="form-control form-control-lg" id="subject" placeholder="e.g. Delivery Inquiry" required>
+                                </div>
+
+                                <div class="mt-4">
+                                    <label for="message" class="form-label fw-medium">Your Message</label>
+                                    <textarea class="form-control form-control-lg" id="message" rows="6" placeholder="How can we assist you today?" required></textarea>
+                                </div>
+
+                                <div class="mt-5 d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">Send Message</button>
+                                </div>
+                            </form>
+
+                            <div id="form-message" class="mt-4 alert" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info + Map Column -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-lg rounded-4 h-100 overflow-hidden">
+                        <div class="card-body p-0 d-flex flex-column">
+                            <!-- Map Container -->
+                            <div id="map" style="height: 320px; width: 100%;"></div>
+                            
+                            <!-- Contact Details -->
+                            <div class="p-4 p-md-5 flex-grow-1 d-flex flex-column justify-content-center">
+                                <h4 class="fw-bold mb-4">Our Location</h4>
+
+                                <div class="d-flex mb-4">
+                                    <div class="icon-box me-3">
+                                        <i class="fas fa-phone-alt fa-2x text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Phone</h6>
+                                        <p class="mb-0">+233 24 123 4567</p>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex mb-4">
+                                    <div class="icon-box me-3">
+                                        <i class="fas fa-envelope fa-2x text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Email</h6>
+                                        <p class="mb-0">australiasfxglobalexpress@gmail.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex">
+                                    <div class="icon-box me-3">
+                                        <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1 fw-semibold">Address</h6>
+                                        <p class="mb-0">Australia SFX Global Express<br>Springvale VIC 3171<br>Australia</p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-auto pt-4">
+                                    <p class="text-muted small mb-0">We usually respond within 24 hours during business days.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Australia SFX Global Express. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contact-form');
+            const messageDiv = document.getElementById('form-message');
+            const submitBtn = document.getElementById('submit-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+
+                showMessage('Thank you! Your message has been sent.', 'success');
+                form.reset();
+
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }, 2000);
+            });
+
+            function showMessage(text, type) {
+                messageDiv.textContent = text;
+                messageDiv.className = `alert alert-${type} text-center mt-4`;
+                messageDiv.style.display = 'block';
+                setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+            }
+
+            // Initialize Leaflet Map - Springvale VIC 3171, Australia
+            // Approximate coordinates for Springvale, VIC 3171
+            const springvaleLat = -37.949;
+            const springvaleLng = 145.153;
+
+            const map = L.map('map').setView([springvaleLat, springvaleLng], 14);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                maxZoom: 19,
+            }).addTo(map);
+
+            // Add marker with popup
+            L.marker([springvaleLat, springvaleLng])
+                .addTo(map)
+                .bindPopup('<b>Springvale VIC 3171</b><br>Springvale, Victoria, Australia')
+                .openPopup();
+
+            // Ensure map renders correctly after load
+            setTimeout(() => {
+                map.invalidateSize();
+            }, 300);
+        });
+    </script>
+</body>
+</html>

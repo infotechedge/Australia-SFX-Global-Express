@@ -1,0 +1,65 @@
+/* Hero with tracking */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat fixed;
+    min-height: 90vh;
+    padding: 120px 0 80px;
+}
+
+.tracking-box {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+/* Cards */
+.service-card {
+    transition: all 0.35s ease;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+}
+
+.icon-circle {
+    width: 90px;
+    height: 90px;
+    background: rgba(13, 110, 253, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+/* CTA */
+.cta-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .hero {
+        min-height: 70vh;
+        padding: 100px 0 60px;
+    }
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+    .tracking-box {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+}

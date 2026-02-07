@@ -1,0 +1,17 @@
+/* Make sure map looks good */
+#map {
+    border-radius: 12px 12px 0 0;
+}
+
+/* Prevent map from collapsing on small screens */
+@media (max-width: 992px) {
+    #map {
+        height: 280px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #map {
+        height: 240px !important;
+    }
+}
